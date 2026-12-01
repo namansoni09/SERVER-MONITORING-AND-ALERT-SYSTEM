@@ -1,0 +1,9 @@
+# Default non-secret configuration for SMAS Monitoring Agent.
+# Copy or override values with environment variables (see monitoring-agent/.env.example).
+
+agent.server.id=local-server-01
+agent.backend.url=http://localhost:8080
+agent.poll.interval.seconds=10
+agent.latency.host=8.8.8.8
+agent.latency.port=53
+agent.latency.timeout.ms=2000

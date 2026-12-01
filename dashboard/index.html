@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMAS - Server Monitoring &amp; Alert System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-content">
+            <div>
+                <h1>Server Monitoring &amp; Alert System</h1>
+                <p class="subtitle">SMAS Live Operations Dashboard</p>
+            </div>
+            <div class="topbar-actions">
+                <span class="last-updated" id="last-updated">Last sync: --</span>
+                <button type="button" class="btn-refresh" id="refresh-btn">Refresh</button>
+                <div class="status-pill" id="backend-status">
+                    <span class="dot dot-pending"></span>
+                    <span>Backend: Checking...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container dashboard-content">
+        <!-- Summary Metrics -->
+        <section class="summary-grid" aria-label="System Summary">
+            <article class="summary-card">
+                <span class="summary-label">Total Servers</span>
+                <strong class="summary-value" id="summary-total">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Online Servers</span>
+                <strong class="summary-value text-online" id="summary-online">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Offline Servers</span>
+                <strong class="summary-value text-offline" id="summary-offline">0</strong>
+            </article>
+            <article class="summary-card">
+                <span class="summary-label">Active Alerts</span>
+                <strong class="summary-value text-warn" id="summary-alerts">0</strong>
+            </article>
+        </section>
+
+        <!-- Error Banner -->
+        <div class="error-banner hidden" id="error-banner" role="alert"></div>
+
+        <!-- Registered Servers -->
+        <section class="section-block">
+            <div class="section-header">
+                <h2>Registered Servers</h2>
+                <span class="section-hint">Auto-refreshes every 5 seconds</span>
+            </div>
+            <div class="servers-grid" id="servers-grid">
+                <div class="empty-state">Loading servers...</div>
+            </div>
+        </section>
+
+        <!-- Historical Metrics Chart -->
+        <section class="section-block card">
+            <div class="section-header">
+                <h2>Historical Metrics</h2>
+                <div class="chart-controls">
+                    <label for="server-select">Server:</label>
+                    <select id="server-select"></select>
+                </div>
+            </div>
+            <div class="chart-container" id="chart-container">
+                <canvas id="metrics-chart"></canvas>
+            </div>
+            <p class="empty-state hidden" id="chart-empty">No metric history available yet for the selected server.</p>
+        </section>
+
+        <!-- Alerts Table -->
+        <section class="section-block card">
+            <div class="section-header">
+                <h2>Alerts</h2>
+                <div class="filter-tabs" role="tablist">
+                    <button type="button" class="tab-btn active" data-alert-filter="ACTIVE">Active</button>
+                    <button type="button" class="tab-btn" data-alert-filter="ALL">All</button>
+                    <button type="button" class="tab-btn" data-alert-filter="RESOLVED">Resolved</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="alerts-table">
+                    <thead>
+                        <tr>
+                            <th>Severity</th>
+                            <th>Server</th>
+                            <th>Metric</th>
+                            <th>Current</th>
+                            <th>Threshold</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alerts-tbody">
+                        <tr>
+                            <td colspan="8" class="empty-cell">Loading alerts...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

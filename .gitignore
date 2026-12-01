@@ -1,0 +1,81 @@
+# ==========================================
+# Server Monitoring & Alert System (SMAS)
+# ==========================================
+
+# ----- Compiled Java & Class Files -----
+*.class
+*.ctxt
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+.mtj.tmp/
+
+# ----- Maven -----
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ----- IntelliJ IDEA -----
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ----- VS Code -----
+.vscode/*
+!.vscode/extensions.json
+
+# ----- Eclipse -----
+.classpath
+.project
+.settings/
+
+# ----- Environment & Secrets -----
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+application-local.properties
+application-secret.properties
+
+# ----- Logs & Temporary Files -----
+logs/
+*.log
+*.log.*
+*.tmp
+*.bak
+*.pid
+
+# ----- Node / Frontend Tooling (if ever present) -----
+node_modules/
+
+# ----- Database Local Files & Runtime Data -----
+*.db
+*.sqlite
+*.sql.gz
+mysql-data/
+
+# ----- Generated Screenshots / Evidence -----
+screenshots/
+browser_evidence/
+
+# ----- OS Generated Files -----
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
